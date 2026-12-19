@@ -20,7 +20,10 @@ public final class Calculator {
         return a * b;
     }
 
-    /** Хоёр тооны бүхэл ноогдвор. */
+    /**
+     * Бүхэл ноогдвор; бутархай хэсгийг тэг рүү тасална.
+     * Integer.MIN_VALUE / -1 нь Java int-ийн дүрмээр Integer.MIN_VALUE буцаана.
+     */
     public int divide(int a, int b) {
         if (b == 0) {
             throw new IllegalArgumentException("0-д хуваах боломжгүй");
@@ -28,7 +31,7 @@ public final class Calculator {
         return a / b;
     }
 
-    /** a нь b-ийн хэдэн хувь болохыг тооцоолно; b тэг бол 0 буцаана. */
+    /** a нь b-ийн тэмдэгтэй хэдэн хувь болохыг double-оор тооцно; b тэг бол 0. */
     public double percentOf(int a, int b) {
         if (b == 0) {
             return 0;

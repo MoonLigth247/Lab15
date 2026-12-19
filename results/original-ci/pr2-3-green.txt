@@ -1,0 +1,81 @@
+# GitHub Actions — PR #2 green build (not local)
+# https://github.com/MoonLigth247/Lab15/actions/runs/50532779856
+# Commit: d80cd6b463767d2be664f47c2b19c08db02672c7
+2026-12-19T19:57:41.2287840Z ##[group]Run java -version
+2026-12-19T19:57:41.2288938Z java -version
+2026-12-19T19:57:41.2290112Z mvn -version
+2026-12-19T19:57:41.2290982Z mvn -B verify
+2026-12-19T19:57:41.2336417Z shell: /usr/bin/bash -e {0}
+2026-12-19T19:57:41.2337310Z env:
+2026-12-19T19:57:41.2338293Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-19T19:57:41.2339535Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-19T19:57:41.2340968Z   MAVEN_ARGS: -ntp
+2026-12-19T19:57:41.2341792Z ##[endgroup]
+2026-12-19T19:57:42.5105496Z openjdk version "17.0.21.1" 2026-11-17
+2026-12-19T19:57:42.5106481Z OpenJDK Runtime Environment Temurin-17.0.21.1+2 (build 17.0.21.1+2)
+2026-12-19T19:57:42.5107514Z OpenJDK 64-Bit Server VM Temurin-17.0.21.1+2 (build 17.0.21.1+2, mixed mode, sharing)
+2026-12-19T19:57:43.9172108Z Apache Maven 3.9.15 (98b2cdbfdb5f1ac8781f537ea9acccaed7922349)
+2026-12-19T19:57:43.9172957Z Maven home: /usr/share/apache-maven-3.9.15
+2026-12-19T19:57:43.9173784Z Java version: 17.0.21.1, vendor: Eclipse Adoptium, runtime: /usr/lib/jvm/temurin-17-jdk-amd64
+2026-12-19T19:57:43.9174642Z Default locale: en, platform encoding: UTF-8
+2026-12-19T19:57:43.9175338Z OS name: "linux", version: "7.0.0-1024-azure", arch: "amd64", family: "unix"
+2026-12-19T19:57:46.1370893Z [INFO] Scanning for projects...
+2026-12-19T19:57:46.2048481Z [INFO] 
+2026-12-19T19:57:46.2049717Z [INFO] ------------------< mn.edu.must.sqat:lab15-review-ci >------------------
+2026-12-19T19:57:46.2065266Z [INFO] Building lab15-review-ci 1.0
+2026-12-19T19:57:46.2066168Z [INFO]   from pom.xml
+2026-12-19T19:57:46.2066931Z [INFO] --------------------------------[ jar ]---------------------------------
+2026-12-19T19:57:46.4726395Z [INFO] 
+2026-12-19T19:57:46.4750823Z [INFO] --- checkstyle:3.3.1:check (checkstyle-check) @ lab15-review-ci ---
+2026-12-19T19:57:48.0850422Z [INFO] Starting audit...
+2026-12-19T19:57:48.0871547Z Audit done.
+2026-12-19T19:57:48.0929188Z [INFO] You have 0 Checkstyle violations.
+2026-12-19T19:57:48.0990160Z [INFO] 
+2026-12-19T19:57:48.0991110Z [INFO] --- jacoco:0.8.12:prepare-agent (default) @ lab15-review-ci ---
+2026-12-19T19:57:48.1690676Z [INFO] argLine set to -javaagent:/home/runner/.m2/repository/org/jacoco/org.jacoco.agent/0.8.12/org.jacoco.agent-0.8.12-runtime.jar=destfile=/home/runner/work/Lab15/Lab15/target/jacoco.exec
+2026-12-19T19:57:48.1730448Z [INFO] 
+2026-12-19T19:57:48.1757064Z [INFO] --- resources:3.4.0:resources (default-resources) @ lab15-review-ci ---
+2026-12-19T19:57:48.2811632Z [INFO] skip non existing resourceDirectory /home/runner/work/Lab15/Lab15/src/main/resources
+2026-12-19T19:57:48.2813074Z [INFO] 
+2026-12-19T19:57:48.2813841Z [INFO] --- compiler:3.15.0:compile (default-compile) @ lab15-review-ci ---
+2026-12-19T19:57:48.4236841Z [INFO] Recompiling the module because of changed source code.
+2026-12-19T19:57:48.4319235Z [INFO] Compiling 1 source file with javac [debug release 17] to target/classes
+2026-12-19T19:57:49.3419495Z [INFO] 
+2026-12-19T19:57:49.3440696Z [INFO] --- resources:3.4.0:testResources (default-testResources) @ lab15-review-ci ---
+2026-12-19T19:57:49.3456490Z [INFO] skip non existing resourceDirectory /home/runner/work/Lab15/Lab15/src/test/resources
+2026-12-19T19:57:49.3457602Z [INFO] 
+2026-12-19T19:57:49.3458401Z [INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ lab15-review-ci ---
+2026-12-19T19:57:49.3550473Z [INFO] Recompiling the module because of changed dependency.
+2026-12-19T19:57:49.3580334Z [INFO] Compiling 1 source file with javac [debug release 17] to target/test-classes
+2026-12-19T19:57:49.6050020Z [INFO] 
+2026-12-19T19:57:49.6063808Z [INFO] --- surefire:3.2.5:test (default-test) @ lab15-review-ci ---
+2026-12-19T19:57:49.8101167Z [INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+2026-12-19T19:57:49.8647760Z [INFO] 
+2026-12-19T19:57:49.8648527Z [INFO] -------------------------------------------------------
+2026-12-19T19:57:49.8650200Z [INFO]  T E S T S
+2026-12-19T19:57:49.8650960Z [INFO] -------------------------------------------------------
+2026-12-19T19:57:51.2160698Z [INFO] Running mn.edu.must.sqat.CalculatorTest
+2026-12-19T19:57:51.3421992Z [INFO] Tests run: 14, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.106 s -- in mn.edu.must.sqat.CalculatorTest
+2026-12-19T19:57:51.3906704Z [INFO] 
+2026-12-19T19:57:51.3907394Z [INFO] Results:
+2026-12-19T19:57:51.3907726Z [INFO] 
+2026-12-19T19:57:51.3909232Z [INFO] Tests run: 14, Failures: 0, Errors: 0, Skipped: 0
+2026-12-19T19:57:51.3909974Z [INFO] 
+2026-12-19T19:57:51.3935213Z [INFO] 
+2026-12-19T19:57:51.3935684Z [INFO] --- jar:3.5.0:jar (default-jar) @ lab15-review-ci ---
+2026-12-19T19:57:51.5882206Z [INFO] Building jar: /home/runner/work/Lab15/Lab15/target/lab15-review-ci-1.0.jar
+2026-12-19T19:57:51.6271311Z [INFO] 
+2026-12-19T19:57:51.6286767Z [INFO] --- jacoco:0.8.12:report (report) @ lab15-review-ci ---
+2026-12-19T19:57:51.6317002Z [INFO] Loading execution data file /home/runner/work/Lab15/Lab15/target/jacoco.exec
+2026-12-19T19:57:51.6866279Z [INFO] Analyzed bundle 'lab15-review-ci' with 1 classes
+2026-12-19T19:57:51.7297721Z [INFO] 
+2026-12-19T19:57:51.7298705Z [INFO] --- jacoco:0.8.12:check (coverage-check) @ lab15-review-ci ---
+2026-12-19T19:57:51.7344463Z [INFO] Loading execution data file /home/runner/work/Lab15/Lab15/target/jacoco.exec
+2026-12-19T19:57:51.7386227Z [INFO] Analyzed bundle 'lab15-review-ci' with 1 classes
+2026-12-19T19:57:51.7387259Z [INFO] All coverage checks have been met.
+2026-12-19T19:57:51.7388196Z [INFO] ------------------------------------------------------------------------
+2026-12-19T19:57:51.7389138Z [INFO] BUILD SUCCESS
+2026-12-19T19:57:51.7390113Z [INFO] ------------------------------------------------------------------------
+2026-12-19T19:57:51.7398434Z [INFO] Total time:  5.654 s
+2026-12-19T19:57:51.7399159Z [INFO] Finished at: 2026-12-19T19:57:51Z
+2026-12-19T19:57:51.7400252Z [INFO] ------------------------------------------------------------------------

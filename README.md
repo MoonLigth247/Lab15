@@ -7,20 +7,22 @@
 
 ## 1. Ажлын орчин ба эхлэлийн шалгалт
 
-GitHub Actions-ийн Linux runner дээр Java 17 болон Maven ашигласан. Доорх хувилбарын мэдээлэл нь PR #1-ийн бодит CI гаралт (локал орчны гаралт биш).
+Оюутны өөрийн Debian терминалаас ирүүлсэн бодит орчны мэдээлэл (команд болон гаралтыг өөрчлөлгүй оруулсан):
 
 ```text
-openjdk version "17.0.21.1" 2026-11-17
-OpenJDK Runtime Environment Temurin-17.0.21.1+2 (build 17.0.21.1+2)
-OpenJDK 64-Bit Server VM Temurin-17.0.21.1+2 (build 17.0.21.1+2, mixed mode, sharing)
-Apache Maven 3.9.15 (98b2cdbfdb5f1ac8781f537ea9acccaed7922349)
-Maven home: /usr/share/apache-maven-3.9.15
+debain13@debian:~$ java -version
+openjdk version "21.0.13.1" 2026-11-17
+OpenJDK Runtime Environment (build 21.0.13.1+2-1-deb13u1-Debian)
+OpenJDK 64-Bit Server VM (build 21.0.13.1+2-1-deb13u1-Debian, mixed mode, sharing)
+debain13@debian:~$ mvn -version
+Apache Maven 3.9.9
+Maven home: /usr/share/maven
 Java version: 17.0.21.1, vendor: Eclipse Adoptium, runtime: /usr/lib/jvm/temurin-17-jdk-amd64
-Default locale: en, platform encoding: UTF-8
-OS name: "linux", version: "7.0.0-1024-azure", arch: "amd64", family: "unix"
+Default locale: en_US, platform encoding: UTF-8
+OS name: "linux", version: "6.12.122+deb13-amd64", arch: "amd64", family: "unix"
 ```
 
-`results/versions.txt` болон `results/mvn-verify-start.txt` файлууд нь GitHub Actions-ийн бодит гаралтаар хадгалагдсан.
+[Локал хувилбарын мэдээлэл](results/versions.txt). Терминалын `java` нь OpenJDK 21.0.13.1, харин Maven нь Java 17.0.21.1 ашиглаж байгаа тул төсөлд тавьсан Java 17-ын шаардлагад Maven build тохирсон. [GitHub Actions runner-ийн өмнөх хувилбарын гаралт](results/ci-versions.txt) тусдаа хадгалагдсан. `results/mvn-verify-start.txt` нь доорх түүхэн commit-ийг GitHub Actions-ийн терминал дээр `tee` ашиглан давтан ажиллуулсан бодит гаралт. Эхний CI-ийн өөрчлөгдөөгүй хуулбар нь [results/original-ci/mvn-verify-start.txt](results/original-ci/mvn-verify-start.txt).
 
 [Эхлэлийн CI](https://github.com/MoonLigth247/Lab15/actions/runs/50531788360): Checkstyle 0 зөрчил, JUnit 4 тест, JaCoCo PASS.
 
@@ -44,7 +46,7 @@ remote: - Required status check "build" is expected.
 GIT_PUSH_EXIT=1
 ```
 
-Туршилтыг GitHub Actions runner дээр хийсэн тул энэ нь жинхэнэ git CLI гаралт боловч оюутны өөрийн локал компьютероос авсан гаралт биш. Локал орчинд TLS сертификатын алдаатай, Maven суулгагдаагүй байсан. Бүх үндсэн өөрчлөлтийг feature branch, PR, squash merge-ээр оруулсан.
+Туршилтыг GitHub Actions runner дээр хийсэн тул энэ нь жинхэнэ git CLI гаралт боловч оюутны өөрийн локал компьютероос авсан гаралт биш. Өмнөх автоматжуулалтын орчинд TLS сертификатын алдаа гарч Maven суулгагдаагүй байсан; оюутны өөрийн Debian компьютерийн Maven хувилбарын мэдээллийг тусад нь дээр оруулсан. Бүх үндсэн өөрчлөлтийг feature branch, PR, squash merge-ээр оруулсан.
 
 ## 3. PR #1 — Multiply ба Divide
 
@@ -62,6 +64,17 @@ Calculator-д multiply, divide үйлдлүүд нэмэгдсэн. Divide нь 
 ### Хамтрагч / self-review-ийн төлөв
 
 Ганцаарчилсан хувилбар сонгосон тул Required approvals = 0. Анхны PR #1 merge болохоос өмнөх нэг цагийн завсарлага ба 2+ хүний inline олдвор баталгаажаагүй. AI review-г хүний self-review гэж тооцоогүй. Өмнөх merge-ийн түүхийг өөрчлөлгүй, нэмэлт PR-д оюутан review-checklist.md-ийн зургаан чиглэлээр бие даан шалгаж бодит inline сэтгэгдэл, хариу, шаардлагатай засвараа үлдээх нь нөхөх боломж юм. Анхны PR-ийн хугацааны шаардлага нөхөгдөх эсэхийг багш шийднэ.
+
+### Нэмэлт PR #6-ийн review
+
+[PR #6 — boundary tests](https://github.com/MoonLigth247/Lab15/pull/6)-д [AI тусламжтай review](https://github.com/MoonLigth247/Lab15/pull/6#pullrequestreview-6426178660) хийж хоёр бодит inline олдворын дагуу засвар нэмсэн.
+
+| Олдвор | Checklist | Хариу, засвар |
+|---|---|---|
+| [Бүхэл хуваалтын overflow гэрээ](https://github.com/MoonLigth247/Lab15/pull/6#discussion_r4989788603) | Correctness | Java int-ийн дүрмийг Javadoc-д тодруулсан. |
+| [Сөрөг оролтын хувийн тест дутуу](https://github.com/MoonLigth247/Lab15/pull/6#discussion_r4989788609) | Testing | Сөрөг хүртвэр ба хоёулаа сөрөг тохиолдлын хоёр тест нэмсэн. |
+
+AI review-ийн саналуудын дагуу засвар хийсэн. PR #6-д нийт 22 тест ажиллахаар нэмэгдсэн. Оюутны хүсэлтээр ногоон CI-ийн дараа PR-ийг squash merge хийхээр шийдсэн; бие даасан хүний self-review-ийн хоёр олдвор, хариу болон нэг цагийн завсарлага баталгаажаагүй тул энэ нь хүний review-ийн шаардлагыг нөхсөн гэж тооцогдохгүй.
 
 [PR #1 анхны CI](https://github.com/MoonLigth247/Lab15/actions/runs/50532432999): 10 тест, амжилттай. [Review-ийн дараах CI](https://github.com/MoonLigth247/Lab15/actions/runs/50532520377): 11 тест, амжилттай. Ногоон CI-ийн дараа squash merge хийсэн.
 
@@ -106,6 +119,18 @@ MethodName (Percent_Of), NeedBraces (if-ийн хаалт), WhitespaceAround (* 
 
 Бодит лог: [results/pr2-3-green.txt](results/pr2-3-green.txt). PercentOf-ийн энгийн хувь, тэг хуваагч, тэг хүртвэрийг JUnit 5-аар шалгасан. [PR #2-ийн бодит AI review сэтгэгдэл](https://github.com/MoonLigth247/Lab15/pull/2#pullrequestreview-6426057068) нь Checkstyle засвар, тэг хуваагчийн гэрээ, тестийн үр дүнг шалгасан COMMENTED review юм. Inline сэтгэгдэл биш; хүний review гэж тооцохгүй. Энэ AI review болон ногоон CI-ийн дараа PR #2-ыг squash merge хийсэн.
 
+### Түүхэн build-үүдийг tee ашиглан давтан баталгаажуулсан нь
+
+[Бодит GitHub Actions replay run](https://github.com/MoonLigth247/Lab15/actions/runs/50537311984), [түүхий job лог](https://github.com/MoonLigth247/Lab15/actions/runs/50537311984/job/155937009876). Түүхэн commit бүр дээр JDK 17 ашиглан `mvn -B verify 2>&1 | tee <filename>` ажиллуулж, Maven-ийн exit code-г шалгасан. Хэрэглэгчийн өөрийн Debian компьютер биш, GitHub Actions-ийн терминал дээр давтан ажиллуулсан. Tee-ийн гаралтыг `results/`-д, өмнөх CI Checks-ийн эх логийг [results/original-ci/](results/original-ci/) хавтаст хэвээр хадгалсан.
+
+| Шат | Түүхэн commit | Exit | Үр дүн |
+|---|---|---|---|
+| Starter | `0e049a9` | 0 | 4/4 тест |
+| PR #1 сүүлчийн commit | `b8b5e28` | 0 | 11/11 тест |
+| PR #2 эхний commit | `561ed1c` | 1 | Checkstyle 6 зөрчил |
+| PR #2 хоёр дахь commit | `f5abe81` | 1 | JaCoCo 70% / 80% |
+| PR #2 гурав дахь commit | `d80cd6b` | 0 | 14/14 тест |
+
 ### Maven lifecycle
 
 Checkstyle нь Maven-ийн validate шатанд ажилладаг. Validate дээр алдаа гарвал build зогсож, test шатны Surefire болон verify шатны JaCoCo ажиллахгүй. Хэв маяг засагдмагц тестүүд ажиллаж, JaCoCo 0.70 хамралтыг 0.80 босготой харьцуулж алдаа илрүүлсэн. Тестүүд нэмэгдсэн дараагийн build-д гурван хаалга бүгд ногоон болсон.
@@ -120,4 +145,4 @@ AI review нь int overflow-ийн зан төлөвийг тодорхой ба
 mvn -B verify
 ```
 
-Энд оруулсан Maven үр дүн нь бодит GitHub Actions run-аас авсан; локал Maven ажиллуулсан мэт тэмдэглээгүй. GitHub Actions дээрх git push туршилт `tee` ашиглан бодит GitHub GH013 татгалзлыг авсан.
+Java/Maven хувилбарын мэдээллийг оюутны өөрийн Debian терминалын бодит гаралтаар сольсон. Maven build-ийн түүхэн үр дүнг GitHub Actions терминал дээр бодит `tee` командаар дахин баталгаажуулсан; оюутны өөрийн локал Maven build-ийн гаралт ирээгүй тул хувийн компьютерийн build ажиллуулсан гэж тэмдэглээгүй. GitHub Actions дээрх git push туршилт `tee` ашиглан бодит GitHub GH013 татгалзлыг авсан.
