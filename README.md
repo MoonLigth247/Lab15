@@ -32,9 +32,19 @@ OS name: "linux", version: "7.0.0-1024-azure", arch: "amd64", family: "unix"
 - Require a pull request before merging; ганцаарчилсан хувилбарт 0 approval
 - Require status checks to pass: build
 - Require branches to be up to date
-- Block force pushes; bypass list хоосон
+- Block force pushes; restrict deletions; bypass list хоосон
 
-**Баталгаажуулалтын төлөв:** [protect-main ruleset](https://github.com/MoonLigth247/Lab15/settings/rules/30003884) Active төлөвт тохируулсан. `main` руу PR-гүй, файлын агуулгыг өөрчлөөгүй туршилтын commit-ээр шууд GitHub ref update хийхэд хүсэлт татгалзагдаж, `main`-ийн SHA хэвээр үлдсэнийг шалгасан. [Бодит API шалгалтын тэмдэглэл](results/direct-push-rejected.txt). Энэ нь терминалын `git push` гаралт биш; API нь татгалзсан нарийн шалтгааныг буцаагаагүй. Бүх үндсэн өөрчлөлтийг feature branch, PR болон squash merge-ээр хийсэн.
+**Баталгаажуулалтын төлөв:** [protect-main ruleset (Active)](https://github.com/MoonLigth247/Lab15/settings/rules/30003884). `main`-аас агуулгагүй туршилтын commit үүсгэн, GitHub Actions-ийн Linux терминалаар бодит `git push origin HEAD:refs/heads/main 2>&1 | tee direct-push-rejected.txt` командыг гүйцэтгэсэн. GitHub `GH013` алдаагаар татгалзаж, exit code 1 болон main-ийн SHA өөрчлөгдөөгүйг баталсан. [Түүхий job-ийн лог](https://github.com/MoonLigth247/Lab15/actions/runs/50535028926/job/155929868528), [хадгалсан нотолгоо](results/direct-push-rejected.txt).
+
+```text
+remote: error: GH013: Repository rule violations found for refs/heads/main.
+remote: - Changes must be made through a pull request.
+remote: - Required status check "build" is expected.
+ ! [remote rejected] HEAD -> main (push declined due to repository rule violations)
+GIT_PUSH_EXIT=1
+```
+
+Туршилтыг GitHub Actions runner дээр хийсэн тул энэ нь жинхэнэ git CLI гаралт боловч оюутны өөрийн локал компьютероос авсан гаралт биш. Локал орчинд TLS сертификатын алдаатай, Maven суулгагдаагүй байсан. Бүх үндсэн өөрчлөлтийг feature branch, PR, squash merge-ээр оруулсан.
 
 ## 3. PR #1 — Multiply ба Divide
 
@@ -47,7 +57,11 @@ Calculator-д multiply, divide үйлдлүүд нэмэгдсэн. Divide нь 
 | [int overflow зан төлөв](https://github.com/MoonLigth247/Lab15/pull/1#discussion_r4989665549) | Correctness | Java int гэрээг хадгалж, Javadoc-д overflow зан төлөвийг тодруулсан. |
 | [Тэг хүртвэрийн тест дутуу](https://github.com/MoonLigth247/Lab15/pull/1#discussion_r4989665555) | Testing / boundary | divideZeroNumerator тест нэмсэн. |
 
-Дээрх нь бодит AI inline review, бодит хариу, кодын засвар юм. Хүний бие даасан self-review хийсэн гэж тооцоогүй; багшийн шаардсан хүний review-г тусад нь баталгаажуулах хэрэгтэй. AI review-ийн дэлгэрэнгүйг [review-ai.md](review-ai.md)-д хадгалсан.
+Дээрх нь бодит AI inline review, AI тусламжтай хариу болон кодын засвар юм. AI review-ийн дэлгэрэнгүйг [review-ai.md](review-ai.md)-д тусгасан.
+
+### Хамтрагч / self-review-ийн төлөв
+
+Ганцаарчилсан хувилбар сонгосон тул Required approvals = 0. Анхны PR #1 merge болохоос өмнөх нэг цагийн завсарлага ба 2+ хүний inline олдвор баталгаажаагүй. AI review-г хүний self-review гэж тооцоогүй. Өмнөх merge-ийн түүхийг өөрчлөлгүй, нэмэлт PR-д оюутан review-checklist.md-ийн зургаан чиглэлээр бие даан шалгаж бодит inline сэтгэгдэл, хариу, шаардлагатай засвараа үлдээх нь нөхөх боломж юм. Анхны PR-ийн хугацааны шаардлага нөхөгдөх эсэхийг багш шийднэ.
 
 [PR #1 анхны CI](https://github.com/MoonLigth247/Lab15/actions/runs/50532432999): 10 тест, амжилттай. [Review-ийн дараах CI](https://github.com/MoonLigth247/Lab15/actions/runs/50532520377): 11 тест, амжилттай. Ногоон CI-ийн дараа squash merge хийсэн.
 
@@ -90,7 +104,7 @@ MethodName (Percent_Of), NeedBraces (if-ийн хаалт), WhitespaceAround (* 
 [INFO] BUILD SUCCESS
 ```
 
-Бодит лог: [results/pr2-3-green.txt](results/pr2-3-green.txt). PercentOf-ийн энгийн хувь, тэг хуваагч, тэг хүртвэрийг JUnit 5-аар шалгасан. AI review болон ногоон CI-ийн дараа PR #2-ыг squash merge хийсэн.
+Бодит лог: [results/pr2-3-green.txt](results/pr2-3-green.txt). PercentOf-ийн энгийн хувь, тэг хуваагч, тэг хүртвэрийг JUnit 5-аар шалгасан. [PR #2-ийн бодит AI review сэтгэгдэл](https://github.com/MoonLigth247/Lab15/pull/2#pullrequestreview-6426057068) нь Checkstyle засвар, тэг хуваагчийн гэрээ, тестийн үр дүнг шалгасан COMMENTED review юм. Inline сэтгэгдэл биш; хүний review гэж тооцохгүй. Энэ AI review болон ногоон CI-ийн дараа PR #2-ыг squash merge хийсэн.
 
 ### Maven lifecycle
 
@@ -106,4 +120,4 @@ AI review нь int overflow-ийн зан төлөвийг тодорхой ба
 mvn -B verify
 ```
 
-Энд оруулсан үр дүн нь бодит GitHub Actions run-аас авсан; локал Maven ажиллуулсан мэт тэмдэглээгүй.
+Энд оруулсан Maven үр дүн нь бодит GitHub Actions run-аас авсан; локал Maven ажиллуулсан мэт тэмдэглээгүй. GitHub Actions дээрх git push туршилт `tee` ашиглан бодит GitHub GH013 татгалзлыг авсан.

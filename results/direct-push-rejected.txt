@@ -1,26 +1,22 @@
-Direct update protection verification
-Repository: MoonLigth247/Lab15
+Lab15 — direct git push protection proof (GitHub Actions runner)
+Workflow: https://github.com/MoonLigth247/Lab15/actions/runs/50535028926
+Job: https://github.com/MoonLigth247/Lab15/actions/runs/50535028926/job/155929868528
 Ruleset: https://github.com/MoonLigth247/Lab15/settings/rules/30003884
-Observed configuration: protect-main, Active; target main; PR required; 0 approvals for solo work; build status check required; branch up-to-date required; block force pushes; restrict deletions; empty bypass list.
+Method: in an authenticated GitHub Actions shell, an empty local commit was created from main; the actual command was:
+git push origin HEAD:refs/heads/main 2>&1 | tee direct-push-rejected.txt
+Nonzero exit and unchanged main verified. The runner, not the student's own local computer, executed the test. Timestamped excerpt of actual job stdout/stderr:
 
-Method: GitHub ref update API (not a terminal git push)
-Before: main = a7ee02598a9ef8ae2f952a781eb1f9e22c2a9361
-Probe: a5916b6ae972f29fc5da82348083fad75a8f3281 (same file tree, parent = current main)
-Request: update main to probe, expected SHA = a7ee02598a9ef8ae2f952a781eb1f9e22c2a9361, without force.
-Actual connector response:
-{
-  "content": [
-    {
-      "type": "text",
-      "text": "Action failed"
-    }
-  ],
-  "structuredContent": {
-    "error": "Action failed",
-    "error_code": "UNKNOWN"
-  },
-  "isError": true
-}
-
-After: main = a7ee02598a9ef8ae2f952a781eb1f9e22c2a9361
-Result: direct ref update did not succeed; main remained unchanged. The API response did not expose a detailed rejection reason. No CLI push output is claimed.
+2026-12-19T20:19:35.8527869Z MAIN_BEFORE=93f8fa684d43767bea59ac46e5a558916c667a97
+2026-12-19T20:19:35.8538307Z PROBE=e05b07b73362e652543442ae5a9b09c7ba6ada82
+2026-12-19T20:19:37.8047073Z remote: error: GH013: Repository rule violations found for refs/heads/main.        
+2026-12-19T20:19:37.8048266Z remote: Review all repository rules at https://github.com/MoonLigth247/Lab15/rules?ref=refs%2Fheads%2Fmain        
+2026-12-19T20:19:37.8048948Z remote: 
+2026-12-19T20:19:37.8049306Z remote: - Changes must be made through a pull request.        
+2026-12-19T20:19:37.8049690Z remote: 
+2026-12-19T20:19:37.8049997Z remote: - Required status check "build" is expected.        
+2026-12-19T20:19:37.8050416Z remote: 
+2026-12-19T20:19:37.8050746Z To https://github.com/MoonLigth247/Lab15
+2026-12-19T20:19:37.8051113Z  ! [remote rejected] HEAD -> main (push declined due to repository rule violations)
+2026-12-19T20:19:37.8052022Z error: failed to push some refs to 'https://github.com/MoonLigth247/Lab15'
+2026-12-19T20:19:37.8063625Z GIT_PUSH_EXIT=1
+2026-12-19T20:19:37.9333226Z MAIN_AFTER=93f8fa684d43767bea59ac46e5a558916c667a97
