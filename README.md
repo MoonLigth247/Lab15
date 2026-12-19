@@ -4,28 +4,6 @@
 **Оюутны код:** B242270058  
 **Хичээл:** F.CSA313 — Программ хангамжийн чанарын баталгаа ба тест (2026)  
 **Репозитор:** [Lab15](https://github.com/MoonLigth247/Lab15)
-##  Орчин
-
-debain13@debian:~$ mvn  -version
-
-Apache Maven 3.9.9
-
-Maven home: /usr/share/maven
-
-Java version: 17.0.21.1, vendor: Eclipse Adoptium, runtime: /usr/lib/jvm/temurin-17-jdk-amd64
-
-Default locale: en_US, platform encoding: UTF-8
-
-OS name: "linux", version: "6.12.122+deb13-amd64", arch: "amd64", family: "unix"
-
-debain13@debian:~$ java -version
-
-openjdk version "21.0.13.1" 2026-11-17
-
-OpenJDK Runtime Environment (build 21.0.13.1+2-1-deb13u1-Debian)
-
-OpenJDK 64-Bit Server VM (build 21.0.13.1+2-1-deb13u1-Debian, mixed mode, sharing)
-
 
 ## 1. Ажлын орчин ба эхлэлийн шалгалт
 
