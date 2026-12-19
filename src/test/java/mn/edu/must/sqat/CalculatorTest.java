@@ -84,6 +84,7 @@ class CalculatorTest {
     void percentOfZeroNumerator() {
         assertEquals(0.0, calc.percentOf(0, 10), 0.001);
     }
+
     @Test
     void multiplyOverflowFollowsJavaInt() {
         assertEquals(-2, calc.multiply(Integer.MAX_VALUE, 2));
@@ -107,6 +108,16 @@ class CalculatorTest {
     @Test
     void percentOfNegativeDenominator() {
         assertEquals(-50.0, calc.percentOf(1, -2), 0.001);
+    }
+
+    @Test
+    void percentOfNegativeNumerator() {
+        assertEquals(-50.0, calc.percentOf(-1, 2), 0.001);
+    }
+
+    @Test
+    void percentOfBothNegative() {
+        assertEquals(50.0, calc.percentOf(-1, -2), 0.001);
     }
 
     @Test

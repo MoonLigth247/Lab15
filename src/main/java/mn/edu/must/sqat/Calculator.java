@@ -20,7 +20,10 @@ public final class Calculator {
         return a * b;
     }
 
-    /** Бүхэл ноогдвор; бутархай хэсгийг тэг рүү тасална. */
+    /**
+     * Бүхэл ноогдвор; бутархай хэсгийг тэг рүү тасална.
+     * Integer.MIN_VALUE / -1 нь Java int-ийн дүрмээр Integer.MIN_VALUE буцаана.
+     */
     public int divide(int a, int b) {
         if (b == 0) {
             throw new IllegalArgumentException("0-д хуваах боломжгүй");

@@ -63,6 +63,17 @@ Calculator-д multiply, divide үйлдлүүд нэмэгдсэн. Divide нь 
 
 Ганцаарчилсан хувилбар сонгосон тул Required approvals = 0. Анхны PR #1 merge болохоос өмнөх нэг цагийн завсарлага ба 2+ хүний inline олдвор баталгаажаагүй. AI review-г хүний self-review гэж тооцоогүй. Өмнөх merge-ийн түүхийг өөрчлөлгүй, нэмэлт PR-д оюутан review-checklist.md-ийн зургаан чиглэлээр бие даан шалгаж бодит inline сэтгэгдэл, хариу, шаардлагатай засвараа үлдээх нь нөхөх боломж юм. Анхны PR-ийн хугацааны шаардлага нөхөгдөх эсэхийг багш шийднэ.
 
+### Нэмэлт PR #6-ийн review
+
+[PR #6 — boundary tests](https://github.com/MoonLigth247/Lab15/pull/6)-д [AI тусламжтай review](https://github.com/MoonLigth247/Lab15/pull/6#pullrequestreview-6426178660) хийж хоёр бодит inline олдворын дагуу засвар нэмсэн.
+
+| Олдвор | Checklist | Хариу, засвар |
+|---|---|---|
+| [Бүхэл хуваалтын overflow гэрээ](https://github.com/MoonLigth247/Lab15/pull/6#discussion_r4989788603) | Correctness | Java int-ийн дүрмийг Javadoc-д тодруулсан. |
+| [Сөрөг оролтын хувийн тест дутуу](https://github.com/MoonLigth247/Lab15/pull/6#discussion_r4989788609) | Testing | Сөрөг хүртвэр ба хоёулаа сөрөг тохиолдлын хоёр тест нэмсэн. |
+
+AI review-ийн саналуудын дагуу засвар хийсэн. Бие даасан хүний self-review-ийн хоёр олдвор, хариу болон нэг цагийн завсарлагыг баталгаажуулах ажил үлдсэн; хугацааг нөхсөн мэт бичээгүй.
+
 [PR #1 анхны CI](https://github.com/MoonLigth247/Lab15/actions/runs/50532432999): 10 тест, амжилттай. [Review-ийн дараах CI](https://github.com/MoonLigth247/Lab15/actions/runs/50532520377): 11 тест, амжилттай. Ногоон CI-ийн дараа squash merge хийсэн.
 
 ## 4. PR #2 — Checkstyle улаан → JaCoCo улаан → ногоон
