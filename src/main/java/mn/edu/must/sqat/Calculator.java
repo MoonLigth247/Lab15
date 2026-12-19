@@ -15,7 +15,7 @@ public final class Calculator {
         return a - b;
     }
 
-    /** Хоёр тооны үржвэр. */
+    /** Хоёр тооны үржвэр (int-ийн overflow нь Java-ийн стандарт дүрмээр). */
     public int multiply(int a, int b) {
         return a * b;
     }

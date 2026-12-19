@@ -60,6 +60,11 @@ class CalculatorTest {
     }
 
     @Test
+    void divideZeroNumerator() {
+        assertEquals(0, calc.divide(0, 5));
+    }
+
+    @Test
     void divideByZeroThrows() {
         assertThrows(IllegalArgumentException.class,
                 () -> calc.divide(10, 0));
