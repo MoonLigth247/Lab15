@@ -1,29 +1,109 @@
-# Лаб 15 — Git workflow, PR review, CI
+# Лаборатори №15 — Git workflow, PR review ба CI
 
-**Оюутан:** N.Munkhbayr  
-**Оюутны код:** B242270058
+**Оюутан:** Н.Мөнхбаяр (N.Munkhbayr)  
+**Оюутны код:** B242270058  
+**Хичээл:** F.CSA313 — Программ хангамжийн чанарын баталгаа ба тест (2026)  
+**Репозитор:** [Lab15](https://github.com/MoonLigth247/Lab15)
 
-F.CSA313 Программ хангамжийн чанарын баталгаа ба тест (2026 намар)
+## 1. Ажлын орчин ба эхлэлийн шалгалт
 
-Maven төсөл: энгийн тооны машин + гурван хаалгатай CI.
+GitHub Actions-ийн Linux runner дээр Java 17 болон Maven ашигласан. Доорх хувилбарын мэдээлэл нь PR #1-ийн бодит CI гаралт (локал орчны гаралт биш).
 
-## CI-ийн хаалганууд (`mvn -B verify`)
-
-1. **Checkstyle** — кодын хэв маяг (`checkstyle.xml`), зөрчил байвал шууд улаан
-2. **Surefire** — нэгжийн тестүүд, нэг ч тест унавал улаан
-3. **JaCoCo** — шугамын хамралт **80%-иас доош** бол улаан
-
-## Локал ажиллуулах
-
-```bash
-mvn verify
+```text
+openjdk version "17.0.21.1" 2026-11-17
+OpenJDK Runtime Environment Temurin-17.0.21.1+2 (build 17.0.21.1+2)
+OpenJDK 64-Bit Server VM Temurin-17.0.21.1+2 (build 17.0.21.1+2, mixed mode, sharing)
+Apache Maven 3.9.15 (98b2cdbfdb5f1ac8781f537ea9acccaed7922349)
+Maven home: /usr/share/apache-maven-3.9.15
+Java version: 17.0.21.1, vendor: Eclipse Adoptium, runtime: /usr/lib/jvm/temurin-17-jdk-amd64
+Default locale: en, platform encoding: UTF-8
+OS name: "linux", version: "7.0.0-1024-azure", arch: "amd64", family: "unix"
 ```
 
-## Ажлын урсгал
+`results/versions.txt` болон `results/mvn-verify-start.txt` файлууд нь GitHub Actions-ийн бодит гаралтаар хадгалагдсан.
 
-Шууд `main`-д push хийхгүй! Feature branch -> PR -> review -> CI ногоон -> merge.
-Дэлгэрэнгүйг лабораторийн удирдамжаас харна уу.
+[Эхлэлийн CI](https://github.com/MoonLigth247/Lab15/actions/runs/50531788360): Checkstyle 0 зөрчил, JUnit 4 тест, JaCoCo PASS.
 
-## Review
+## 2. Main branch хамгаалалт
 
-PR бүрийг `review-checklist.md`-ээр шалгана.
+Лабораторийн шаардлагатай тохиргоо:
+
+- Ruleset: protect-main, Enforcement: Active, target: main
+- Require a pull request before merging; ганцаарчилсан хувилбарт 0 approval
+- Require status checks to pass: build
+- Require branches to be up to date
+- Block force pushes; bypass list хоосон
+
+**Баталгаажуулалтын төлөв:** GitHub холболтоор ruleset тохируулах боломжгүй, browser-д нэвтэрсэн эзэмшигчийн session байхгүй тул хамгаалалт идэвхтэйг болон direct push татгалзсан бодит логийг хараахан баталгаажуулаагүй. Татгалзсан мэт зохиомол файл оруулаагүй. Энэ нь лабораторийн дутуу шаардлага юм. Бүх үндсэн кодын өөрчлөлтийг feature branch, PR болон squash merge-ээр хийсэн.
+
+## 3. PR #1 — Multiply ба Divide
+
+[PR #1 — feat: multiply and divide with tests](https://github.com/MoonLigth247/Lab15/pull/1)
+
+Calculator-д multiply, divide үйлдлүүд нэмэгдсэн. Divide нь бүхэл ноогдвор буцаах бөгөөд хуваагч тэг үед IllegalArgumentException шиднэ. Эерэг, сөрөг, тэг утга болон таслагдах хуваалт, assertThrows тестээр шалгасан. Эхний build 10 тесттэй, review засварын дараа 11 тесттэй болов.
+
+| Review олдвор | Checklist-ийн чиглэл | AI тусламжтай засварын хариу |
+|---|---|---|
+| [int overflow зан төлөв](https://github.com/MoonLigth247/Lab15/pull/1#discussion_r4989665549) | Correctness | Java int гэрээг хадгалж, Javadoc-д overflow зан төлөвийг тодруулсан. |
+| [Тэг хүртвэрийн тест дутуу](https://github.com/MoonLigth247/Lab15/pull/1#discussion_r4989665555) | Testing / boundary | divideZeroNumerator тест нэмсэн. |
+
+Дээрх нь бодит AI inline review, бодит хариу, кодын засвар юм. Хүний бие даасан self-review хийсэн гэж тооцоогүй; багшийн шаардсан хүний review-г тусад нь баталгаажуулах хэрэгтэй. AI review-ийн дэлгэрэнгүйг [review-ai.md](review-ai.md)-д хадгалсан.
+
+[PR #1 анхны CI](https://github.com/MoonLigth247/Lab15/actions/runs/50532432999): 10 тест, амжилттай. [Review-ийн дараах CI](https://github.com/MoonLigth247/Lab15/actions/runs/50532520377): 11 тест, амжилттай. Ногоон CI-ийн дараа squash merge хийсэн.
+
+## 4. PR #2 — Checkstyle улаан → JaCoCo улаан → ногоон
+
+[PR #2 — feat: percent calculation](https://github.com/MoonLigth247/Lab15/pull/2)
+
+| Commit | Checkstyle | JUnit | JaCoCo | Checks |
+|---|---|---|---|---|
+| `561ed1c` зориуд буруу код | FAIL, 6 зөрчил | Ажиллаагүй | Ажиллаагүй | [Улаан](https://github.com/MoonLigth247/Lab15/actions/runs/50532625920) |
+| `f5abe81` хэв маяг зассан | PASS | 11/11 | FAIL, 70% < 80% | [Улаан](https://github.com/MoonLigth247/Lab15/actions/runs/50532712056) |
+| `d80cd6b` тест нэмсэн | PASS | 14/14 | PASS | [Ногоон](https://github.com/MoonLigth247/Lab15/actions/runs/50532779856) |
+
+### Commit 1 — Checkstyle
+
+```text
+You have 6 Checkstyle violations.
+BUILD FAILURE
+```
+
+MethodName (Percent_Of), NeedBraces (if-ийн хаалт), WhitespaceAround (* болон / оператор) гэсэн зөрчлүүд гарсан. Бодит лог: [results/pr2-1-checkstyle.txt](results/pr2-1-checkstyle.txt).
+
+### Commit 2 — JaCoCo
+
+```text
+[INFO] You have 0 Checkstyle violations.
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0
+[WARNING] Rule violated for bundle lab15-review-ci: lines covered ratio is 0.70, but expected minimum is 0.80
+[INFO] BUILD FAILURE
+```
+
+Бодит лог: [results/pr2-2-coverage.txt](results/pr2-2-coverage.txt).
+
+### Commit 3 — Бүх хаалга ногоон
+
+```text
+[INFO] You have 0 Checkstyle violations.
+[INFO] Tests run: 14, Failures: 0, Errors: 0, Skipped: 0
+[INFO] All coverage checks have been met.
+[INFO] BUILD SUCCESS
+```
+
+Бодит лог: [results/pr2-3-green.txt](results/pr2-3-green.txt). PercentOf-ийн энгийн хувь, тэг хуваагч, тэг хүртвэрийг JUnit 5-аар шалгасан. AI review болон ногоон CI-ийн дараа PR #2-ыг squash merge хийсэн.
+
+### Maven lifecycle
+
+Checkstyle нь Maven-ийн validate шатанд ажилладаг. Validate дээр алдаа гарвал build зогсож, test шатны Surefire болон verify шатны JaCoCo ажиллахгүй. Хэв маяг засагдмагц тестүүд ажиллаж, JaCoCo 0.70 хамралтыг 0.80 босготой харьцуулж алдаа илрүүлсэн. Тестүүд нэмэгдсэн дараагийн build-д гурван хаалга бүгд ногоон болсон.
+
+## 5. Дүгнэлт
+
+AI review нь int overflow-ийн зан төлөвийг тодорхой баримтжуулах шаардлагатайг болон тэг хүртвэрийн тест дутууг илрүүлсэн. Checkstyle кодын хэв маягийн зургаан тодорхой зөрчлийг автоматаар олсон. JaCoCo шинэ percentOf-ийн мөрүүд тестээр хамрагдаагүйг 70 хувийн хамралтаар илэрхийлсэн. Тус тусдаа commit нь алдаа гарах шалтгааныг ялгаж, засварын үр нөлөөг шалгахад хялбар болгосон. Жижиг PR-тай байх нь review хийх өөрчлөлтийн хүрээг багасгаж, CI-ийн үр дүнг мөрдөх боломж олгодог. Ногоон CI нь merge хийхийн өмнөх автомат баталгаа болох боловч хүний review-г бүрэн орлохгүй. Цаашид main branch-ийн хамгаалалтыг баталгаажуулж, хүний review болон автомат CI-ийг хамтад нь ашиглах нь зүйтэй.
+
+## Локал давтан ажиллуулах
+
+```bash
+mvn -B verify
+```
+
+Энд оруулсан үр дүн нь бодит GitHub Actions run-аас авсан; локал Maven ажиллуулсан мэт тэмдэглээгүй.
