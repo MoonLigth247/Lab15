@@ -1,163 +1,66 @@
-# GitHub Actions PR #1 initial implementation (not local)
-# https://github.com/MoonLigth247/Lab15/actions/runs/50532432999
-# Commit: 752de758211d83cb5e1f751dbc112ebc86cfc292
-2026-12-19T19:54:05.1717218Z ##[group]Run java -version
-2026-12-19T19:54:05.1718294Z java -version
-2026-12-19T19:54:05.1719019Z mvn -version
-2026-12-19T19:54:05.1719703Z mvn -B verify
-2026-12-19T19:54:05.1757246Z shell: /usr/bin/bash -e {0}
-2026-12-19T19:54:05.1758095Z env:
-2026-12-19T19:54:05.1758942Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
-2026-12-19T19:54:05.1760251Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
-2026-12-19T19:54:05.1761319Z   MAVEN_ARGS: -ntp
-2026-12-19T19:54:05.1761930Z ##[endgroup]
-2026-12-19T19:54:05.2566621Z openjdk version "17.0.21.1" 2026-11-17
-2026-12-19T19:54:05.2568788Z OpenJDK Runtime Environment Temurin-17.0.21.1+2 (build 17.0.21.1+2)
-2026-12-19T19:54:05.2570866Z OpenJDK 64-Bit Server VM Temurin-17.0.21.1+2 (build 17.0.21.1+2, mixed mode, sharing)
-2026-12-19T19:54:06.6457763Z Apache Maven 3.9.15 (98b2cdbfdb5f1ac8781f537ea9acccaed7922349)
-2026-12-19T19:54:06.6459182Z Maven home: /usr/share/apache-maven-3.9.15
-2026-12-19T19:54:06.6460149Z Java version: 17.0.21.1, vendor: Eclipse Adoptium, runtime: /usr/lib/jvm/temurin-17-jdk-amd64
-2026-12-19T19:54:06.6460700Z Default locale: en, platform encoding: UTF-8
-2026-12-19T19:54:06.6461263Z OS name: "linux", version: "7.0.0-1024-azure", arch: "amd64", family: "unix"
-2026-12-19T19:54:08.3010135Z [INFO] Scanning for projects...
-2026-12-19T19:54:08.3471302Z [INFO] 
-2026-12-19T19:54:08.3474014Z [INFO] ------------------< mn.edu.must.sqat:lab15-review-ci >------------------
-2026-12-19T19:54:08.3510242Z [INFO] Building lab15-review-ci 1.0
-2026-12-19T19:54:08.3525292Z [INFO]   from pom.xml
-2026-12-19T19:54:08.3525959Z [INFO] --------------------------------[ jar ]---------------------------------
-2026-12-19T19:54:08.4826699Z [INFO] 
-2026-12-19T19:54:08.4830995Z [INFO] --- checkstyle:3.3.1:check (checkstyle-check) @ lab15-review-ci ---
-2026-12-19T19:54:09.2165505Z [INFO] Starting audit...
-2026-12-19T19:54:09.2170437Z Audit done.
-2026-12-19T19:54:09.2227075Z [INFO] You have 0 Checkstyle violations.
-2026-12-19T19:54:09.2230246Z [INFO] 
-2026-12-19T19:54:09.2230947Z [INFO] --- jacoco:0.8.12:prepare-agent (default) @ lab15-review-ci ---
-2026-12-19T19:54:09.2719998Z [INFO] argLine set to -javaagent:/home/runner/.m2/repository/org/jacoco/org.jacoco.agent/0.8.12/org.jacoco.agent-0.8.12-runtime.jar=destfile=/home/runner/work/Lab15/Lab15/target/jacoco.exec
-2026-12-19T19:54:09.2728607Z [INFO] 
-2026-12-19T19:54:09.2779132Z [INFO] --- resources:3.4.0:resources (default-resources) @ lab15-review-ci ---
-2026-12-19T19:54:09.3314152Z [INFO] skip non existing resourceDirectory /home/runner/work/Lab15/Lab15/src/main/resources
-2026-12-19T19:54:09.3315314Z [INFO] 
-2026-12-19T19:54:09.3315957Z [INFO] --- compiler:3.15.0:compile (default-compile) @ lab15-review-ci ---
-2026-12-19T19:54:09.4840221Z [INFO] Recompiling the module because of changed source code.
-2026-12-19T19:54:09.5270470Z [INFO] Compiling 1 source file with javac [debug release 17] to target/classes
-2026-12-19T19:54:10.2987702Z [INFO] 
-2026-12-19T19:54:10.2988762Z [INFO] --- resources:3.4.0:testResources (default-testResources) @ lab15-review-ci ---
-2026-12-19T19:54:10.3014814Z [INFO] skip non existing resourceDirectory /home/runner/work/Lab15/Lab15/src/test/resources
-2026-12-19T19:54:10.3016727Z [INFO] 
-2026-12-19T19:54:10.3048763Z [INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ lab15-review-ci ---
-2026-12-19T19:54:10.3094756Z [INFO] Recompiling the module because of changed dependency.
-2026-12-19T19:54:10.3138996Z [INFO] Compiling 1 source file with javac [debug release 17] to target/test-classes
-2026-12-19T19:54:10.5188591Z [INFO] 
-2026-12-19T19:54:10.5199023Z [INFO] --- surefire:3.2.5:test (default-test) @ lab15-review-ci ---
-2026-12-19T19:54:10.6559458Z [INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
-2026-12-19T19:54:10.6963671Z [INFO] 
-2026-12-19T19:54:10.7001009Z [INFO] -------------------------------------------------------
-2026-12-19T19:54:10.7002386Z [INFO]  T E S T S
-2026-12-19T19:54:10.7013480Z [INFO] -------------------------------------------------------
-2026-12-19T19:54:11.5758408Z [INFO] Running mn.edu.must.sqat.CalculatorTest
-2026-12-19T19:54:11.6694616Z [INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.075 s -- in mn.edu.must.sqat.CalculatorTest
-2026-12-19T19:54:11.7013671Z [INFO] 
-2026-12-19T19:54:11.7013913Z [INFO] Results:
-2026-12-19T19:54:11.7014116Z [INFO] 
-2026-12-19T19:54:11.7017848Z [INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0
-2026-12-19T19:54:11.7018310Z [INFO] 
-2026-12-19T19:54:11.7104659Z [INFO] 
-2026-12-19T19:54:11.7105169Z [INFO] --- jar:3.5.0:jar (default-jar) @ lab15-review-ci ---
-2026-12-19T19:54:11.8625855Z [INFO] Building jar: /home/runner/work/Lab15/Lab15/target/lab15-review-ci-1.0.jar
-2026-12-19T19:54:11.8919680Z [INFO] 
-2026-12-19T19:54:11.8944027Z [INFO] --- jacoco:0.8.12:report (report) @ lab15-review-ci ---
-2026-12-19T19:54:11.8955037Z [INFO] Loading execution data file /home/runner/work/Lab15/Lab15/target/jacoco.exec
-2026-12-19T19:54:11.9325128Z [INFO] Analyzed bundle 'lab15-review-ci' with 1 classes
-2026-12-19T19:54:11.9604965Z [INFO] 
-2026-12-19T19:54:11.9605860Z [INFO] --- jacoco:0.8.12:check (coverage-check) @ lab15-review-ci ---
-2026-12-19T19:54:11.9654337Z [INFO] Loading execution data file /home/runner/work/Lab15/Lab15/target/jacoco.exec
-2026-12-19T19:54:11.9662108Z [INFO] Analyzed bundle 'lab15-review-ci' with 1 classes
-2026-12-19T19:54:11.9662679Z [INFO] All coverage checks have been met.
-2026-12-19T19:54:11.9663210Z [INFO] ------------------------------------------------------------------------
-2026-12-19T19:54:11.9663738Z [INFO] BUILD SUCCESS
-2026-12-19T19:54:11.9664173Z [INFO] ------------------------------------------------------------------------
-2026-12-19T19:54:11.9671568Z [INFO] Total time:  3.707 s
-2026-12-19T19:54:11.9673046Z [INFO] Finished at: 2026-12-19T19:54:11Z
-2026-12-19T19:54:11.9675756Z [INFO] ------------------------------------------------------------------------
-
-# GitHub Actions — review fixes, final PR #1 build (not local)
-# https://github.com/MoonLigth247/Lab15/actions/runs/50532520377
-# Commit: b8b5e2820cc372435731b3ffbe21d86d3ce448d3
-2026-12-19T19:55:01.1529289Z ##[group]Run java -version
-2026-12-19T19:55:01.1529636Z java -version
-2026-12-19T19:55:01.1529897Z mvn -version
-2026-12-19T19:55:01.1530135Z mvn -B verify
-2026-12-19T19:55:01.1568440Z shell: /usr/bin/bash -e {0}
-2026-12-19T19:55:01.1568716Z env:
-2026-12-19T19:55:01.1569020Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
-2026-12-19T19:55:01.1569453Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
-2026-12-19T19:55:01.1569814Z   MAVEN_ARGS: -ntp
-2026-12-19T19:55:01.1570044Z ##[endgroup]
-2026-12-19T19:55:02.5305972Z openjdk version "17.0.21.1" 2026-11-17
-2026-12-19T19:55:02.5306842Z OpenJDK Runtime Environment Temurin-17.0.21.1+2 (build 17.0.21.1+2)
-2026-12-19T19:55:02.5307525Z OpenJDK 64-Bit Server VM Temurin-17.0.21.1+2 (build 17.0.21.1+2, mixed mode, sharing)
-2026-12-19T19:55:04.4842971Z Apache Maven 3.9.15 (98b2cdbfdb5f1ac8781f537ea9acccaed7922349)
-2026-12-19T19:55:04.4844021Z Maven home: /usr/share/apache-maven-3.9.15
-2026-12-19T19:55:04.4845105Z Java version: 17.0.21.1, vendor: Eclipse Adoptium, runtime: /usr/lib/jvm/temurin-17-jdk-amd64
-2026-12-19T19:55:04.4845972Z Default locale: en, platform encoding: UTF-8
-2026-12-19T19:55:04.4846924Z OS name: "linux", version: "7.0.0-1024-azure", arch: "amd64", family: "unix"
-2026-12-19T19:55:06.3750415Z [INFO] Scanning for projects...
-2026-12-19T19:55:06.4306687Z [INFO] 
-2026-12-19T19:55:06.4307807Z [INFO] ------------------< mn.edu.must.sqat:lab15-review-ci >------------------
-2026-12-19T19:55:06.4321047Z [INFO] Building lab15-review-ci 1.0
-2026-12-19T19:55:06.4346678Z [INFO]   from pom.xml
-2026-12-19T19:55:06.4347518Z [INFO] --------------------------------[ jar ]---------------------------------
-2026-12-19T19:55:06.5836481Z [INFO] 
-2026-12-19T19:55:06.5838399Z [INFO] --- checkstyle:3.3.1:check (checkstyle-check) @ lab15-review-ci ---
-2026-12-19T19:55:08.0868250Z [INFO] Starting audit...
-2026-12-19T19:55:08.0869048Z Audit done.
-2026-12-19T19:55:08.0938007Z [INFO] You have 0 Checkstyle violations.
-2026-12-19T19:55:08.0967530Z [INFO] 
-2026-12-19T19:55:08.0987588Z [INFO] --- jacoco:0.8.12:prepare-agent (default) @ lab15-review-ci ---
-2026-12-19T19:55:08.1505420Z [INFO] argLine set to -javaagent:/home/runner/.m2/repository/org/jacoco/org.jacoco.agent/0.8.12/org.jacoco.agent-0.8.12-runtime.jar=destfile=/home/runner/work/Lab15/Lab15/target/jacoco.exec
-2026-12-19T19:55:08.1509739Z [INFO] 
-2026-12-19T19:55:08.1546172Z [INFO] --- resources:3.4.0:resources (default-resources) @ lab15-review-ci ---
-2026-12-19T19:55:08.2362378Z [INFO] skip non existing resourceDirectory /home/runner/work/Lab15/Lab15/src/main/resources
-2026-12-19T19:55:08.2363945Z [INFO] 
-2026-12-19T19:55:08.2364665Z [INFO] --- compiler:3.15.0:compile (default-compile) @ lab15-review-ci ---
-2026-12-19T19:55:08.3589419Z [INFO] Recompiling the module because of changed source code.
-2026-12-19T19:55:08.3659429Z [INFO] Compiling 1 source file with javac [debug release 17] to target/classes
-2026-12-19T19:55:09.1544590Z [INFO] 
-2026-12-19T19:55:09.1567590Z [INFO] --- resources:3.4.0:testResources (default-testResources) @ lab15-review-ci ---
-2026-12-19T19:55:09.1637631Z [INFO] skip non existing resourceDirectory /home/runner/work/Lab15/Lab15/src/test/resources
-2026-12-19T19:55:09.1687374Z [INFO] 
-2026-12-19T19:55:09.1717629Z [INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ lab15-review-ci ---
-2026-12-19T19:55:09.1737621Z [INFO] Recompiling the module because of changed dependency.
-2026-12-19T19:55:09.1738551Z [INFO] Compiling 1 source file with javac [debug release 17] to target/test-classes
-2026-12-19T19:55:09.3757779Z [INFO] 
-2026-12-19T19:55:09.3758256Z [INFO] --- surefire:3.2.5:test (default-test) @ lab15-review-ci ---
-2026-12-19T19:55:09.5328094Z [INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
-2026-12-19T19:55:09.5799856Z [INFO] 
-2026-12-19T19:55:09.5800283Z [INFO] -------------------------------------------------------
-2026-12-19T19:55:09.5801186Z [INFO]  T E S T S
-2026-12-19T19:55:09.5801515Z [INFO] -------------------------------------------------------
-2026-12-19T19:55:10.8668329Z [INFO] Running mn.edu.must.sqat.CalculatorTest
-2026-12-19T19:55:10.9698576Z [INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.078 s -- in mn.edu.must.sqat.CalculatorTest
-2026-12-19T19:55:11.0125869Z [INFO] 
-2026-12-19T19:55:11.0126163Z [INFO] Results:
-2026-12-19T19:55:11.0126436Z [INFO] 
-2026-12-19T19:55:11.0128983Z [INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0
-2026-12-19T19:55:11.0129436Z [INFO] 
-2026-12-19T19:55:11.0152774Z [INFO] 
-2026-12-19T19:55:11.0153167Z [INFO] --- jar:3.5.0:jar (default-jar) @ lab15-review-ci ---
-2026-12-19T19:55:11.1918179Z [INFO] Building jar: /home/runner/work/Lab15/Lab15/target/lab15-review-ci-1.0.jar
-2026-12-19T19:55:11.2278260Z [INFO] 
-2026-12-19T19:55:11.2279020Z [INFO] --- jacoco:0.8.12:report (report) @ lab15-review-ci ---
-2026-12-19T19:55:11.2323346Z [INFO] Loading execution data file /home/runner/work/Lab15/Lab15/target/jacoco.exec
-2026-12-19T19:55:11.2806342Z [INFO] Analyzed bundle 'lab15-review-ci' with 1 classes
-2026-12-19T19:55:11.3117936Z [INFO] 
-2026-12-19T19:55:11.3118630Z [INFO] --- jacoco:0.8.12:check (coverage-check) @ lab15-review-ci ---
-2026-12-19T19:55:11.3146035Z [INFO] Loading execution data file /home/runner/work/Lab15/Lab15/target/jacoco.exec
-2026-12-19T19:55:11.3180250Z [INFO] Analyzed bundle 'lab15-review-ci' with 1 classes
-2026-12-19T19:55:11.3180978Z [INFO] All coverage checks have been met.
-2026-12-19T19:55:11.3181681Z [INFO] ------------------------------------------------------------------------
-2026-12-19T19:55:11.3182325Z [INFO] BUILD SUCCESS
-2026-12-19T19:55:11.3182862Z [INFO] ------------------------------------------------------------------------
-2026-12-19T19:55:11.3183483Z [INFO] Total time:  4.976 s
-2026-12-19T19:55:11.3185173Z [INFO] Finished at: 2026-12-19T19:55:11Z
-2026-12-19T19:55:11.3188444Z [INFO] ------------------------------------------------------------------------
+# Actual GitHub Actions runner replay: mvn -B verify 2>&1 | tee mvn-verify-pr1.txt
+# Historical commit: b8b5e2820cc372435731b3ffbe21d86d3ce448d3
+# Run: https://github.com/MoonLigth247/Lab15/actions/runs/50537311984
+# Original tee output stream (job timestamp prefixes removed); not a personal-computer run.
+# 2026-12-19T20:42:37.9138786Z REPLAY_BEGIN mvn-verify-pr1 SHA=b8b5e2820cc372435731b3ffbe21d86d3ce448d3
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ------------------< mn.edu.must.sqat:lab15-review-ci >------------------
+[INFO] Building lab15-review-ci 1.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- checkstyle:3.3.1:check (checkstyle-check) @ lab15-review-ci ---
+[INFO] Starting audit...
+Audit done.
+[INFO] You have 0 Checkstyle violations.
+[INFO] 
+[INFO] --- jacoco:0.8.12:prepare-agent (default) @ lab15-review-ci ---
+[INFO] argLine set to -javaagent:/home/runner/.m2/repository/org/jacoco/org.jacoco.agent/0.8.12/org.jacoco.agent-0.8.12-runtime.jar=destfile=/home/runner/work/Lab15/Lab15/target/jacoco.exec
+[INFO] 
+[INFO] --- resources:3.4.0:resources (default-resources) @ lab15-review-ci ---
+[INFO] skip non existing resourceDirectory /home/runner/work/Lab15/Lab15/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.15.0:compile (default-compile) @ lab15-review-ci ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 1 source file with javac [debug release 17] to target/classes
+[INFO] 
+[INFO] --- resources:3.4.0:testResources (default-testResources) @ lab15-review-ci ---
+[INFO] skip non existing resourceDirectory /home/runner/work/Lab15/Lab15/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ lab15-review-ci ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 1 source file with javac [debug release 17] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.2.5:test (default-test) @ lab15-review-ci ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running mn.edu.must.sqat.CalculatorTest
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.070 s -- in mn.edu.must.sqat.CalculatorTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jar:3.5.0:jar (default-jar) @ lab15-review-ci ---
+[INFO] Building jar: /home/runner/work/Lab15/Lab15/target/lab15-review-ci-1.0.jar
+[INFO] 
+[INFO] --- jacoco:0.8.12:report (report) @ lab15-review-ci ---
+[INFO] Loading execution data file /home/runner/work/Lab15/Lab15/target/jacoco.exec
+[INFO] Analyzed bundle 'lab15-review-ci' with 1 classes
+[INFO] 
+[INFO] --- jacoco:0.8.12:check (coverage-check) @ lab15-review-ci ---
+[INFO] Loading execution data file /home/runner/work/Lab15/Lab15/target/jacoco.exec
+[INFO] Analyzed bundle 'lab15-review-ci' with 1 classes
+[INFO] All coverage checks have been met.
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  2.796 s
+[INFO] Finished at: 2026-12-19T20:42:41Z
+[INFO] ------------------------------------------------------------------------
+# 2026-12-19T20:42:41.5565881Z REPLAY_END mvn-verify-pr1 EXIT=0
