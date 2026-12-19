@@ -1,0 +1,51 @@
+name: Lab15 historical Maven tee proof
+on:
+  push:
+    branches: [ verification/maven-tee-replay ]
+permissions:
+  contents: read
+jobs:
+  historical-tee:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+      - name: Replay five real historical Maven stages
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/lab15-tee"
+          mkdir -p "$out"
+          run_stage() {
+            local name="$1" sha="$2" expected="$3" literal="$4"
+            git checkout --detach "$sha"
+            rm -rf target
+            echo "REPLAY_BEGIN $name SHA=$(git rev-parse HEAD)"
+            set +e
+            mvn -B verify 2>&1 | tee "$out/$name.txt"
+            status=${PIPESTATUS[0]}
+            set -e
+            echo "REPLAY_END $name EXIT=$status"
+            if [[ "$expected" == "pass" ]]; then
+              test "$status" -eq 0
+            else
+              test "$status" -ne 0
+            fi
+            grep -Fq "$literal" "$out/$name.txt"
+          }
+          run_stage mvn-verify-start 0e049a96641bb3d424d69a27e9a3eded0580570f pass 'Tests run: 4, Failures: 0, Errors: 0'
+          run_stage mvn-verify-pr1 b8b5e2820cc372435731b3ffbe21d86d3ce448d3 pass 'Tests run: 11, Failures: 0, Errors: 0'
+          run_stage pr2-1-checkstyle 561ed1c01ce1bd30c5ed59be10d1ca4bbda38b84 fail 'You have 6 Checkstyle violations'
+          run_stage pr2-2-coverage f5abe81a01244b4ca720a2411c1a5c6ae2564b13 fail 'lines covered ratio is 0.70, but expected minimum is 0.80'
+          run_stage pr2-3-green d80cd6b463767d2be664f47c2b19c08db02672c7 pass 'Tests run: 14, Failures: 0, Errors: 0'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lab15-tee-replay
+          path: ${{ runner.temp }}/lab15-tee/*.txt
