@@ -84,4 +84,33 @@ class CalculatorTest {
     void percentOfZeroNumerator() {
         assertEquals(0.0, calc.percentOf(0, 10), 0.001);
     }
+    @Test
+    void multiplyOverflowFollowsJavaInt() {
+        assertEquals(-2, calc.multiply(Integer.MAX_VALUE, 2));
+    }
+
+    @Test
+    void divideNegativeDenominator() {
+        assertEquals(-3, calc.divide(7, -2));
+    }
+
+    @Test
+    void divideMinValueByMinusOne() {
+        assertEquals(Integer.MIN_VALUE, calc.divide(Integer.MIN_VALUE, -1));
+    }
+
+    @Test
+    void percentOfFractionalResult() {
+        assertEquals(33.333333, calc.percentOf(1, 3), 0.000001);
+    }
+
+    @Test
+    void percentOfNegativeDenominator() {
+        assertEquals(-50.0, calc.percentOf(1, -2), 0.001);
+    }
+
+    @Test
+    void percentOfLargeNumerator() {
+        assertEquals(214748364700.0, calc.percentOf(Integer.MAX_VALUE, 1), 0.001);
+    }
 }
