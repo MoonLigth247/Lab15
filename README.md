@@ -7,20 +7,22 @@
 
 ## 1. Ажлын орчин ба эхлэлийн шалгалт
 
-GitHub Actions-ийн Linux runner дээр Java 17 болон Maven ашигласан. Доорх хувилбарын мэдээлэл нь PR #1-ийн бодит CI гаралт (локал орчны гаралт биш).
+Оюутны өөрийн Debian терминалаас ирүүлсэн бодит орчны мэдээлэл (команд болон гаралтыг өөрчлөлгүй оруулсан):
 
 ```text
-openjdk version "17.0.21.1" 2026-11-17
-OpenJDK Runtime Environment Temurin-17.0.21.1+2 (build 17.0.21.1+2)
-OpenJDK 64-Bit Server VM Temurin-17.0.21.1+2 (build 17.0.21.1+2, mixed mode, sharing)
-Apache Maven 3.9.15 (98b2cdbfdb5f1ac8781f537ea9acccaed7922349)
-Maven home: /usr/share/apache-maven-3.9.15
+debain13@debian:~$ java -version
+openjdk version "21.0.13.1" 2026-11-17
+OpenJDK Runtime Environment (build 21.0.13.1+2-1-deb13u1-Debian)
+OpenJDK 64-Bit Server VM (build 21.0.13.1+2-1-deb13u1-Debian, mixed mode, sharing)
+debain13@debian:~$ mvn -version
+Apache Maven 3.9.9
+Maven home: /usr/share/maven
 Java version: 17.0.21.1, vendor: Eclipse Adoptium, runtime: /usr/lib/jvm/temurin-17-jdk-amd64
-Default locale: en, platform encoding: UTF-8
-OS name: "linux", version: "7.0.0-1024-azure", arch: "amd64", family: "unix"
+Default locale: en_US, platform encoding: UTF-8
+OS name: "linux", version: "6.12.122+deb13-amd64", arch: "amd64", family: "unix"
 ```
 
-`results/versions.txt` болон `results/mvn-verify-start.txt` файлууд нь GitHub Actions-ийн бодит гаралтаар хадгалагдсан.
+[Локал хувилбарын мэдээлэл](results/versions.txt). Терминалын `java` нь OpenJDK 21.0.13.1, харин Maven нь Java 17.0.21.1 ашиглаж байгаа тул төсөлд тавьсан Java 17-ын шаардлагад Maven build тохирсон. [GitHub Actions runner-ийн өмнөх хувилбарын гаралт](results/ci-versions.txt) тусдаа хадгалагдсан. `results/mvn-verify-start.txt` нь GitHub Actions-ийн бодит гаралт.
 
 [Эхлэлийн CI](https://github.com/MoonLigth247/Lab15/actions/runs/50531788360): Checkstyle 0 зөрчил, JUnit 4 тест, JaCoCo PASS.
 
@@ -44,7 +46,7 @@ remote: - Required status check "build" is expected.
 GIT_PUSH_EXIT=1
 ```
 
-Туршилтыг GitHub Actions runner дээр хийсэн тул энэ нь жинхэнэ git CLI гаралт боловч оюутны өөрийн локал компьютероос авсан гаралт биш. Локал орчинд TLS сертификатын алдаатай, Maven суулгагдаагүй байсан. Бүх үндсэн өөрчлөлтийг feature branch, PR, squash merge-ээр оруулсан.
+Туршилтыг GitHub Actions runner дээр хийсэн тул энэ нь жинхэнэ git CLI гаралт боловч оюутны өөрийн локал компьютероос авсан гаралт биш. Өмнөх автоматжуулалтын орчинд TLS сертификатын алдаа гарч Maven суулгагдаагүй байсан; оюутны өөрийн Debian компьютерийн Maven хувилбарын мэдээллийг тусад нь дээр оруулсан. Бүх үндсэн өөрчлөлтийг feature branch, PR, squash merge-ээр оруулсан.
 
 ## 3. PR #1 — Multiply ба Divide
 
@@ -131,4 +133,4 @@ AI review нь int overflow-ийн зан төлөвийг тодорхой ба
 mvn -B verify
 ```
 
-Энд оруулсан Maven үр дүн нь бодит GitHub Actions run-аас авсан; локал Maven ажиллуулсан мэт тэмдэглээгүй. GitHub Actions дээрх git push туршилт `tee` ашиглан бодит GitHub GH013 татгалзлыг авсан.
+Java/Maven хувилбарын мэдээллийг оюутны өөрийн Debian терминалын бодит гаралтаар сольсон. Maven build-ийн түүхэн үр дүн нь бодит GitHub Actions run-аас авсан; оюутны өөрийн локал Maven build-ийн гаралт ирээгүй тул локал build ажиллуулсан гэж тэмдэглээгүй. GitHub Actions дээрх git push туршилт `tee` ашиглан бодит GitHub GH013 татгалзлыг авсан.
