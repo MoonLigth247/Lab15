@@ -1,0 +1,26 @@
+Direct update protection verification
+Repository: MoonLigth247/Lab15
+Ruleset: https://github.com/MoonLigth247/Lab15/settings/rules/30003884
+Observed configuration: protect-main, Active; target main; PR required; 0 approvals for solo work; build status check required; branch up-to-date required; block force pushes; restrict deletions; empty bypass list.
+
+Method: GitHub ref update API (not a terminal git push)
+Before: main = a7ee02598a9ef8ae2f952a781eb1f9e22c2a9361
+Probe: a5916b6ae972f29fc5da82348083fad75a8f3281 (same file tree, parent = current main)
+Request: update main to probe, expected SHA = a7ee02598a9ef8ae2f952a781eb1f9e22c2a9361, without force.
+Actual connector response:
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "Action failed"
+    }
+  ],
+  "structuredContent": {
+    "error": "Action failed",
+    "error_code": "UNKNOWN"
+  },
+  "isError": true
+}
+
+After: main = a7ee02598a9ef8ae2f952a781eb1f9e22c2a9361
+Result: direct ref update did not succeed; main remained unchanged. The API response did not expose a detailed rejection reason. No CLI push output is claimed.
