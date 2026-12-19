@@ -6,8 +6,6 @@
 **Репозитор:** [Lab15](https://github.com/MoonLigth247/Lab15)
 ##  Орчин
 
-'''bash
-
 debain13@debian:~$ mvn  -version
 
 Apache Maven 3.9.9
@@ -28,7 +26,6 @@ OpenJDK Runtime Environment (build 21.0.13.1+2-1-deb13u1-Debian)
 
 OpenJDK 64-Bit Server VM (build 21.0.13.1+2-1-deb13u1-Debian, mixed mode, sharing)
 
-'''bash
 
 ## 1. Ажлын орчин ба эхлэлийн шалгалт
 
